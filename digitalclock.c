@@ -1,46 +1,25 @@
 #include <stdio.h>
-#include <time.h> // for sleep function 
-#include <unistd.h> 
-#include <stdlib.h>
+#include <time.h>
+#include <unistd.h>
 
-int main () {
-
-int hour, minute, second;
-hour = 0;
-minute = 0;
-second = 0;
-
-while(1)
+int main(void)
 {
-    //clear output screen
-    system("clear");
-    //print time in HH : MM : SS format
-    printf("%02d : %02d : %02d", hour, minute, second);
-    // clear output buffer in gcc
+    for (;;) {
+        time_t now = time(NULL);
+        struct tm *current_time = localtime(&now);
 
-    fflush(stdout);
-    // increase second
-    second ++ ;
+        if (current_time == NULL) {
+            fprintf(stderr, "Unable to read the current time.\n");
+            return 1;
+        }
 
-    // update hour, minute, and second 
-    if( second == 60)
-    {
-minute += 1;
-second = 0;
+        printf("\033[H\033[2J%02d : %02d : %02d\n",
+               current_time->tm_hour,
+               current_time->tm_min,
+               current_time->tm_sec);
+        fflush(stdout);
+        sleep(1);
     }
-    if (minute == 60)
-    {
-        hour += 1;
-        minute = 0;
-    }
-    if (hour == 24){
-hour = 0;
-minute = 0;
-second = 0;
-    }
-sleep(1); // wait till 1 second 
 
-}
-return 0;
-
+    return 0;
 }

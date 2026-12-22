@@ -13,14 +13,25 @@
                 "-o",
                 "${workspaceFolder}/digitalclock"
             ],
-            "options": {
-                "cwd": "${workspaceFolder}"
-            },
+            "options": { "cwd": "${workspaceFolder}" },
             "problemMatcher": "$gcc",
-            "group": {
-                "kind": "build",
-                "isDefault": true
-            }
+            "group": { "kind": "build", "isDefault": true }
+        },
+        {
+            "label": "C/C++: build currenttime",
+            "type": "shell",
+            "command": "/usr/bin/gcc",
+            "args": [
+                "-g",
+                "-Wall",
+                "-Wextra",
+                "${workspaceFolder}/currenttime.c",
+                "-o",
+                "${workspaceFolder}/currenttime"
+            ],
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": "$gcc",
+            "group": { "kind": "build", "isDefault": false }
         }
     ]
 }
